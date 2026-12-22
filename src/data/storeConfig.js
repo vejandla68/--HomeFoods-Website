@@ -25,8 +25,8 @@ export const storeConfig = {
    * WhatsApp click-to-chat number (digits only, with country code, no + or spaces).
    * PLACEHOLDER: Replace with your official HomeFoods WhatsApp Business number before launch.
    */
-  whatsappNumber: '919000000000',
-  whatsappDisplay: '+91 90000 00000 (Placeholder)',
+  whatsappNumber: '7989690164',
+  whatsappDisplay: '+91 7989690164 (Placeholder)',
   isWhatsappPlaceholder: true,
 
   email: 'hello@homefoods.example',
