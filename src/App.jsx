@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { CartProvider } from './context/CartContext';
+import { IntroOverlay } from './components/IntroOverlay';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { FeaturedSection } from './components/FeaturedSection';
@@ -27,6 +28,8 @@ export default function App() {
         >
           Skip to product catalogue
         </a>
+
+        <IntroOverlay />
 
         <Navbar />
 

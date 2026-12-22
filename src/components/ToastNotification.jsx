@@ -11,7 +11,7 @@ export function ToastNotification() {
     <div
       role="status"
       aria-live="polite"
-      className="fixed bottom-20 left-1/2 -translate-x-1/2 sm:left-6 sm:translate-x-0 sm:bottom-6 z-40 w-[calc(100%-2rem)] max-w-sm rounded-2xl bg-forest-950 border border-gold-400/40 px-4 py-3 text-cream-50 shadow-elevated flex items-center gap-3 animate-fade-up"
+      className="fixed inset-x-4 bottom-20 mx-auto max-w-sm sm:inset-x-auto sm:left-6 sm:bottom-6 sm:mx-0 sm:w-full z-40 rounded-2xl bg-forest-950 border border-gold-400/40 px-4 py-3 text-cream-50 shadow-elevated flex items-center gap-3 animate-fade-up"
     >
       <CheckCircle2 className="h-5 w-5 shrink-0 text-gold-300" aria-hidden="true" />
       <p className="flex-1 text-xs leading-snug text-cream-100">{toast.message}</p>

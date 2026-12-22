@@ -4,6 +4,7 @@ import { storeConfig } from '../data/storeConfig';
 import { categories } from '../data/products';
 import { BrandMark } from './BrandMark';
 import { buildGeneralEnquiryMessage, buildWhatsAppUrl } from '../utils/whatsapp';
+import { Reveal } from './Reveal';
 
 const SOCIAL_ICONS = {
   instagram: Instagram,
@@ -16,7 +17,8 @@ export function Footer() {
 
   return (
     <footer className="bg-forest-950 text-cream-200 border-t border-gold-400/20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-16 pb-10">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-16 pb-24 sm:pb-16">
+        <Reveal>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-gold-400/15">
           {/* Brand Column */}
           <div className="space-y-4">
@@ -120,7 +122,7 @@ export function Footer() {
         </div>
 
         {/* Bottom Legal & Sample Pricing Note */}
-        <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-cream-200/60 text-center sm:text-left">
+        <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-cream-200/60 text-center sm:text-left sm:pr-40">
           <p>
             © {year} {storeConfig.brandName}. All rights reserved. {storeConfig.tagline}
           </p>
@@ -129,6 +131,7 @@ export function Footer() {
             <code className="text-gold-300/80">src/data/</code>.
           </p>
         </div>
+        </Reveal>
       </div>
     </footer>
   );

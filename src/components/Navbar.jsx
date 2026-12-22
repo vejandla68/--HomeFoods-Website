@@ -57,10 +57,10 @@ export function Navbar() {
       {/* Main Nav Bar */}
       <nav
         aria-label="Primary navigation"
-        className={`transition-all duration-300 ${
+        className={`transition-[background-color,box-shadow,border-color] duration-300 ${
           scrolled
             ? 'bg-cream-50/95 backdrop-blur-md shadow-soft border-b border-forest-800/10'
-            : 'bg-forest-900/75 backdrop-blur-md border-b border-gold-400/15'
+            : 'bg-forest-900/80 backdrop-blur-md border-b border-gold-400/15'
         }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">

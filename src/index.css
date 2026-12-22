@@ -58,8 +58,8 @@
 /* Subtle reveal transition helper */
 .reveal-section {
   opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(22px);
+  transition: opacity 0.78s cubic-bezier(0.22, 1, 0.36, 1), transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal-section.is-visible {
@@ -67,17 +67,65 @@
   transform: translateY(0);
 }
 
+/* Delicate drifting golden flour/spice dust for the opening animation */
+@keyframes dustDrift {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.7);
+  }
+  25% {
+    opacity: 0.75;
+  }
+  80% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift-x, 12px), -42px, 0) scale(1.1);
+  }
+}
+
+.intro-dust-particle {
+  animation: dustDrift var(--drift-dur, 3.2s) ease-in-out var(--drift-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+/* Subtle hero entrance stagger */
+.hero-enter {
+  opacity: 0;
+  transform: translateY(16px);
+  animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Hide any native browser video control overlays for background hero reel */
+.hero-bg-video::-webkit-media-controls,
+.hero-bg-video::-webkit-media-controls-enclosure,
+.hero-bg-video::-webkit-media-controls-panel,
+.hero-bg-video::-webkit-media-controls-start-playback-button {
+  display: none !important;
+  -webkit-appearance: none;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .reveal-section {
-    opacity: 1;
-    transform: none;
-    transition: none;
+  .reveal-section,
+  .hero-enter {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
   }
   .animate-fade-in,
   .animate-fade-up,
   .animate-slide-in-right,
   .animate-scale-in,
   .animate-float-soft,
+  .animate-ken-burns,
+  .animate-intro-logo,
+  .animate-intro-tagline,
+  .animate-hairline-grow,
+  .intro-dust-particle,
   .shimmer-bg {
     animation: none !important;
   }

@@ -27,7 +27,7 @@ export function ProductCard({ product, onInspect }) {
   };
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl bg-cream-50 border border-forest-900/10 shadow-soft transition-all duration-300 hover:shadow-card hover:border-gold-400/50 hover:-translate-y-0.5">
+    <article className="group flex flex-col overflow-hidden rounded-2xl bg-cream-50 border border-forest-900/10 shadow-soft transition-all duration-500 ease-out hover:shadow-elevated hover:border-gold-400/55 hover:-translate-y-1.5">
       {/* Product Photography */}
       <div className="relative aspect-[4/3] overflow-hidden bg-cream-200">
         {!imgLoaded && !imgError && (
@@ -51,7 +51,7 @@ export function ProductCard({ product, onInspect }) {
               loading="lazy"
               onLoad={() => setImgLoaded(true)}
               onError={() => setImgError(true)}
-              className={`h-full w-full object-cover object-center transition-all duration-700 group-hover:scale-105 ${
+              className={`h-full w-full object-cover object-center transition-all duration-700 ease-out group-hover:scale-[1.06] ${
                 imgLoaded ? 'opacity-100' : 'opacity-0'
               }`}
             />

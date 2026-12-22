@@ -13,16 +13,23 @@ export function Reveal({ children, className = '', delay = 0 }) {
       return undefined;
     }
 
+    // Immediately reveal elements already within or above the viewport on mount
+    const rect = node.getBoundingClientRect();
+    if (rect.top < window.innerHeight + 60) {
+      setVisible(true);
+      return undefined;
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
+          if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
             setVisible(true);
             observer.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+      { threshold: 0.05, rootMargin: '0px 0px -30px 0px' }
     );
 
     observer.observe(node);

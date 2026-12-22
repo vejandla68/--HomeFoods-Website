@@ -60,6 +60,10 @@ export default {
         'scale-in': 'scaleIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards',
         'shimmer': 'shimmer 1.6s linear infinite',
         'float-soft': 'floatSoft 4s ease-in-out infinite',
+        'ken-burns': 'kenBurns 14s ease-out forwards',
+        'intro-logo': 'introLogo 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards',
+        'intro-tagline': 'introTagline 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards',
+        'hairline-grow': 'hairlineGrow 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards',
       },
       keyframes: {
         fadeIn: {
@@ -85,6 +89,22 @@ export default {
         floatSoft: {
           '0%, 100%': { transform: 'translateY(0px)' },
           '50%': { transform: 'translateY(-4px)' },
+        },
+        kenBurns: {
+          '0%': { transform: 'scale(1.02)' },
+          '100%': { transform: 'scale(1.10)' },
+        },
+        introLogo: {
+          '0%': { opacity: '0', transform: 'scale(0.93) translateY(10px)' },
+          '100%': { opacity: '1', transform: 'scale(1) translateY(0)' },
+        },
+        introTagline: {
+          '0%': { opacity: '0', transform: 'translateY(12px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+        hairlineGrow: {
+          '0%': { opacity: '0', transform: 'scaleX(0)' },
+          '100%': { opacity: '1', transform: 'scaleX(1)' },
         },
       },
     },
